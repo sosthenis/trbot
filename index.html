@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TR BOT — Gerador de Termos de Referência</title>
+    <link rel="stylesheet" href="css/app.css?v=2">
+    <link rel="stylesheet" href="css/print.css?v=2">
+</head>
+<body>
+
+    <!-- ==========================================
+         HEADER
+         ========================================== -->
+    <header class="app-header">
+        <div class="header-brand">
+            <div class="header-logo">📄</div>
+            <div>
+                <div class="header-title">TR BOT</div>
+                <div class="header-subtitle">COGERH · Gerador Automático</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button id="btn-new-tr-header" class="btn btn-ghost btn-sm">Novo TR</button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         MAIN CONTAINER
+         ========================================== -->
+    <main class="app-main">
+
+        <!-- ==========================================
+             SCREEN 1: HOME (Seleção de Tipo)
+             ========================================== -->
+        <div id="screen-home" class="screen">
+            <div class="hero-section">
+                <div class="hero-badge"><span class="dot"></span> Automatório de Licitações</div>
+                <h1 class="hero-title">Bem-vindo ao <span class="highlight">TR BOT</span></h1>
+                <p class="hero-desc">Selecione o tipo de contratação para iniciar a montagem do documento baseada nos modelos oficiais da COGERH.</p>
+            </div>
+
+            <!-- Banner de Rascunho -->
+            <div id="draft-banner" class="draft-banner hidden">
+                <div class="draft-banner-text">
+                    <strong>⚠️ Rascunho Encontrado</strong><br>Você possui um termo não concluído.
+                </div>
+                <div class="draft-banner-actions">
+                    <button id="btn-continue-draft" class="btn btn-primary btn-sm">Continuar Rascunho</button>
+                    <button id="btn-new-draft" class="btn btn-ghost btn-sm">Iniciar Novo</button>
+                </div>
+            </div>
+
+            <div class="type-grid">
+                <!-- Serviços -->
+                <div class="type-card" data-tipo="servicos">
+                    <div class="type-check">✓</div>
+                    <span class="type-emoji">🛠️</span>
+                    <h3 class="type-title">Serviços Contínuos (<span style="font-size: 0.9em; font-weight: normal; color: var(--text-muted)">ou não contínuos</span>)</h3>
+                    <p class="type-desc">Manutenção, locação de veículos, tecnologia, consultoria técnica, apoio administrativo, etc.</p>
+                </div>
+                <!-- Produtos -->
+                <div class="type-card" data-tipo="produtos">
+                    <div class="type-check">✓</div>
+                    <span class="type-emoji">📦</span>
+                    <h3 class="type-title">Aquisição de Produtos e Bens</h3>
+                    <p class="type-desc">Material de expediente, equipamentos de TI, insumos, veículos, mobiliário, ferramentas, etc.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <button id="btn-start" class="btn btn-primary btn-lg" disabled>Iniciar Wizard →</button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             SCREEN 2: WIZARD
+             ========================================== -->
+        <div id="screen-wizard" class="screen hidden">
+            
+            <div class="wizard-header">
+                <div class="wizard-meta">
+                    <div id="step-label" class="wizard-step-label">Etapa <strong>1</strong> de 8</div>
+                    <div id="step-title" class="wizard-title">Identificação do Processo</div>
+                </div>
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill" style="width: 12.5%;"></div>
+                </div>
+                <div class="step-dots">
+                    <div class="step-dot active"></div>
+                    <div class="step-dot"></div>
+                    <div class="step-dot"></div>
+                    <div class="step-dot"></div>
+                    <div class="step-dot"></div>
+                    <div class="step-dot"></div>
+                    <div class="step-dot"></div>
+                    <div class="step-dot"></div>
+                </div>
+            </div>
+
+            <div class="wizard-body card">
+                
+                <!-- STEP 1: Processo -->
+                <div id="step-1" class="wizard-step active">
+                    <div class="section-title">Dados Gerais</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Número do Processo <span class="required">*</span></label>
+                            <input type="text" data-field="processo" placeholder="Ex: 12345/2026">
+                        </div>
+                        <div class="form-group">
+                            <label>Unidade Requisitante <span class="required">*</span></label>
+                            <input type="text" data-field="unidade" placeholder="Ex: Gerência de TI">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Responsável pela Unidade Demandante <span class="required">*</span></label>
+                            <input type="text" data-field="responsavel" placeholder="Nome do Gerente/Diretor">
+                        </div>
+                        <div class="form-group">
+                            <label>Autoridade Competente <span class="required">*</span></label>
+                            <input type="text" data-field="autoridade" placeholder="Nome do Diretor/Presidente">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Data de Elaboração <span class="required">*</span></label>
+                            <input type="date" data-field="data_elaboracao">
+                        </div>
+                        <div class="form-group">
+                            <label>Local (Cidade)</label>
+                            <input type="text" data-field="cidade" value="Fortaleza-Ce">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Objeto -->
+                <div id="step-2" class="wizard-step">
+                    <div class="section-title">Definição do Objeto</div>
+                    <div class="form-group">
+                        <label>Descrição do Objeto <span class="required">*</span></label>
+                        <textarea data-field="objeto_descricao" placeholder="Descreva sucintamente o objeto da contratação..."></textarea>
+                    </div>
+                    <div class="form-row mt-2">
+                        <div class="form-group">
+                            <label>Critério de Julgamento <span class="required">*</span></label>
+                            <select data-field="criterio_julgamento">
+                                <option value="menor_preco">Menor Preço</option>
+                                <option value="menor_preco_lote">Menor Preço por Lote</option>
+                                <option value="maior_desconto">Maior Desconto</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Regime / Forma de Fornecimento <span class="required">*</span></label>
+                            <select data-field="regime_execucao">
+                                <option value="empreitada_global">Empreitada por Preço Global (Serviço)</option>
+                                <option value="empreitada_unitaria">Empreitada por Preço Unitário (Serviço)</option>
+                                <option value="parcelada">Entrega Parcelada (Produto)</option>
+                                <option value="integral">Entrega Integral (Produto)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Adjudicação por: <span class="required">*</span></label>
+                            <select data-field="licitacao_por">
+                                <option value="item">Item</option>
+                                <option value="grupo">Grupo</option>
+                                <option value="lote">Lote</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Itens -->
+                <div id="step-3" class="wizard-step">
+                    <div class="section-title flex" style="justify-content:space-between">
+                        <span>Detalhamento dos Itens</span>
+                        <div style="font-size:0.8rem">
+                            <label style="display:inline;margin:0;cursor:pointer">
+                                <input type="checkbox" data-field="valor_sigiloso" style="width:auto;vertical-align:middle;margin-right:4px">
+                                Ocultar valor estimado no TR (Valor Sigiloso)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info" style="margin-bottom:1rem">
+                        <span class="alert-icon">💡</span>
+                        <span>O valor total inserido aqui será usado para calcular automaticamente a modalidade de licitação na próxima etapa.</span>
+                    </div>
+
+                    <div class="items-section">
+                        <div class="items-table-wrap">
+                            <table class="items-table">
+                                <thead>
+                                    <tr>
+                                        <!-- O JS (form.js) injetará os cabeçalhos das colunas -->
+                                    </tr>
+                                </thead>
+                                <tbody id="items-tbody">
+                                    <!-- JS injeta as linhas -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="flex" style="justify-content:flex-end; margin-top:10px">
+                            <button class="btn btn-ghost btn-sm" id="btn-add-item">+ Adicionar Item</button>
+                        </div>
+
+                        <div class="items-total-bar">
+                            <div class="items-total-label">VALOR TOTAL ESTIMADO</div>
+                            <div class="items-total-value" id="items-total">R$ 0,00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Modalidade e Prazos -->
+                <div id="step-4" class="wizard-step">
+                    <div class="section-title">Modalidade Indicada (Automática)</div>
+                    <div id="modalidade-result">
+                        <!-- JS injeta o card de modalidade e alertas -->
+                    </div>
+
+                    <div class="section-title mt-3">Prazos</div>
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label>Prazo de Vigência Contratual</label>
+                            <div style="display:flex;gap:8px">
+                                <input type="number" data-field="prazo_vigencia_num" style="width:80px">
+                                <select data-field="prazo_vigencia_unidade">
+                                    <option value="meses">Meses</option>
+                                    <option value="dias">Dias</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Prazo de Execução/Entrega</label>
+                            <div style="display:flex;gap:8px">
+                                <input type="number" data-field="prazo_execucao_num" style="width:80px">
+                                <select data-field="prazo_execucao_unidade">
+                                    <option value="dias">Dias</option>
+                                    <option value="meses">Meses</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Garantia Técnica (Bens/Serviços)</label>
+                            <div style="display:flex;gap:8px">
+                                <input type="number" data-field="prazo_garantia_prod" style="width:80px">
+                                <select disabled><option>Meses</option></select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Prazo p/ Recebimento Provisório (Dias Úteis)</label>
+                            <input type="number" data-field="prazo_receb_prov" value="5">
+                        </div>
+                        <div class="form-group">
+                            <label>Prazo p/ Recebimento Definitivo (Dias Úteis)</label>
+                            <input type="number" data-field="prazo_receb_def" value="5">
+                        </div>
+                    </div>
+
+                    <label class="toggle-group" style="margin-top:0.5rem">
+                        <div class="toggle-info">
+                            <div class="toggle-label">Serviço de Natureza Contínua?</div>
+                            <div class="toggle-desc">Ative se for serviço que não pode ser interrompido (ex: limpeza, vigilância, licenças de software contínuas).</div>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" data-field="servico_continuo">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- STEP 5: Necessidade -->
+                <div id="step-5" class="wizard-step">
+                    <div class="section-title">Justificativas e Solução</div>
+                    <div class="form-group">
+                        <label>Necessidade da Contratação <span class="help-icon" title="O que a contratação visa resolver? Extrair do ETP.">?</span></label>
+                        <textarea data-field="necessidade" placeholder="A contratação se faz necessária para..."></textarea>
+                    </div>
+
+                    <label class="toggle-group mt-2">
+                        <div class="toggle-info">
+                            <div class="toggle-label">O Estudo Técnico Preliminar (ETP) está anexado aos autos?</div>
+                            <div class="toggle-desc">Se ativado, a descrição da solução (abaixo) fará remissão direta ao ETP. Caso contrário, você precisará descrever a solução.</div>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" data-field="etp_anexado" id="toggle-etp">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </label>
+
+                    <!-- Este campo só deve aparecer se etp_anexado for FALSE. (Gerenciado via toggle) -->
+                    <div class="form-group mt-2" id="box-solucao" style="display:none">
+                        <label>Descrição da Solução (Ciclo de Vida) <span class="help-icon" title="Descreva como o serviço/produto resolverá a necessidade ao longo de seu ciclo de vida.">?</span></label>
+                        <textarea data-field="solucao_descricao" placeholder="A solução envolve..."></textarea>
+                    </div>
+                </div>
+
+                <!-- STEP 6: Requisitos -->
+                <div id="step-6" class="wizard-step">
+                    <div class="section-title">Requisitos Específicos</div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Permite Subcontratação?</label>
+                            <select data-field="subcontratacao" id="select-subcontratacao">
+                                <option value="nao">Não</option>
+                                <option value="parcial">Sim, parcialmente</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="box-subcontratacao-pct" style="display:none">
+                            <label>Porcentagem Máxima (%)</label>
+                            <input type="number" data-field="subcontratacao_pct" value="25" max="100">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Exige Garantia Contratual?</label>
+                            <select data-field="garantia" id="select-garantia">
+                                <option value="nao">Não</option>
+                                <option value="sim">Sim</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="box-garantia-detalhes" style="display:none">
+                            <label>Valor da Garantia (%)</label>
+                            <input type="number" data-field="garantia_pct" value="5" max="30">
+                        </div>
+                    </div>
+
+                    <label class="toggle-group mt-2">
+                        <div class="toggle-info">
+                            <div class="toggle-label">Incluir Matriz de Riscos?</div>
+                            <div class="toggle-desc">Obrigatória para contratos de maior vulto ou complexidade. Aloca riscos entre contratante e contratado.</div>
+                        </div>
+                        <div class="toggle-switch">
+                            <input type="checkbox" data-field="matriz_risco" id="toggle-risco">
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </label>
+
+                    <div id="box-riscos" style="display:none">
+                        <div class="form-group mt-1">
+                            <label>Riscos Suportados pela COGERH</label>
+                            <input type="text" data-field="risco_contratante" placeholder="Ex: Variações cambiais, alterações tributárias...">
+                        </div>
+                        <div class="form-group">
+                            <label>Riscos Suportados pela Contratada</label>
+                            <input type="text" data-field="risco_contratado" placeholder="Ex: Oscilações de insumos, atrasos logísticos...">
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-2">
+                        <label>Sustentabilidade: Regras Extras (Opcional)</label>
+                        <input type="text" data-field="sustentabilidade_extra" placeholder="Ex: Embalagens devem ser de material reciclado">
+                    </div>
+                </div>
+
+                <!-- STEP 7: Gestão -->
+                <div id="step-7" class="wizard-step">
+                    <div class="section-title">Controle do Contrato</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Fiscalizador (Nome ou Cargo)</label>
+                            <input type="text" data-field="fiscal" placeholder="Ex: Gerente Operacional">
+                        </div>
+                        <div class="form-group">
+                            <label>Gestor (Nome ou Cargo)</label>
+                            <input type="text" data-field="gestor" placeholder="Ex: Diretor Administrativo">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Localização de Execução / Entrega</label>
+                        <input type="text" data-field="local_entrega" placeholder="Endereço da sede ou escritórios regionais">
+                    </div>
+                    <div class="form-group">
+                        <label>Rotinas Específicas de Fiscalização (Opcional)</label>
+                        <textarea data-field="rotinas_fiscalizacao" placeholder="Ex: Entrega de relatórios semanais de SLAs..."></textarea>
+                    </div>
+                </div>
+
+                <!-- STEP 8: Habilitação -->
+                <div id="step-8" class="wizard-step">
+                    <div class="section-title">Requisitos Qualificatórios e Orçamentários</div>
+                    <div class="form-group">
+                        <label>Fonte de Recursos Orçamentários</label>
+                        <input type="text" data-field="fonte_recursos" value="Fonte 701">
+                    </div>
+
+                    <div class="mt-2">
+                        <label class="toggle-group">
+                            <div class="toggle-info">
+                                <div class="toggle-label">Exigir Qualificação Técnico-Operacional (Atestados)?</div>
+                                <div class="toggle-desc">Exige que a empresa comprove já ter realizado serviço/venda semelhante.</div>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" data-field="qualificacao_tecnica">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </label>
+                        <label class="toggle-group">
+                            <div class="toggle-info">
+                                <div class="toggle-label">Exigir Balanço Patrimonial e Índices Financeiros?</div>
+                                <div class="toggle-desc">Ativar para habilitar análise documental de balanço no item 12.5.</div>
+                            </div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" data-field="exige_balanco">
+                                <div class="toggle-slider"></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+            </div> <!-- wizard-body -->
+
+            <div class="wizard-footer">
+                <button id="btn-prev" class="btn btn-ghost">← Voltar</button>
+                <button id="btn-next" class="btn btn-primary">Avançar →</button>
+            </div>
+            
+        </div>
+
+        <!-- ==========================================
+             SCREEN 3: PREVIEW / EXPORT
+             ========================================== -->
+        <div id="screen-preview" class="screen hidden">
+            
+            <div class="preview-layout">
+                
+                <!-- Side Nav & Actions -->
+                <div class="preview-sidebar">
+                    <div class="preview-nav">
+                        <div class="preview-nav-title">Navegação do TR</div>
+                        <div id="preview-nav-items" style="display:flex; flex-direction:column; gap:4px">
+                            <!-- Injetado via JS -->
+                        </div>
+                    </div>
+
+                    <div class="export-panel">
+                        <div class="preview-nav-title" style="margin-bottom:8px">Ações</div>
+                        <button id="btn-print" class="btn btn-primary w-full">🖨️ Imprimir / Gerar PDF</button>
+                        <button id="btn-copy" class="btn btn-ghost w-full">📋 Copiar Texto Resumo</button>
+                        <button id="btn-edit" class="btn btn-ghost w-full" style="margin-top:12px">✏️ Voltar e Editar</button>
+                        <button id="btn-new-final" class="btn btn-danger w-full mt-2">Excluir e Iniciar Novo TR</button>
+                    </div>
+                </div>
+
+                <!-- Document Area -->
+                <div>
+                    <div class="alert alert-success" style="margin-bottom:1rem">
+                        <span class="alert-icon">✅</span>
+                        <span>Seu Termo de Referência foi gerado com sucesso. Para salvar como PDF autêntico, clique no botão "Imprimir / Gerar PDF" ao lado e selecione o destino "Salvar como PDF".</span>
+                    </div>
+
+                    <div id="tr-document-content" class="tr-document">
+                        <!-- O conteúdo do TR será injetado pelo engine aqui -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- App Scripts (Ordem é importante) -->
+    <script src="js/modalidade.js"></script>
+    <script src="js/form.js"></script>
+    <script src="js/templates/tr-servicos.js"></script>
+    <script src="js/templates/tr-produtos.js"></script>
+    <script src="js/generator.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Lógica Extra Pura UI Toggles -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ETP Anexado -> Inverte visibilidade da caixa de solução
+            var toggleEtp = document.getElementById('toggle-etp');
+            var boxSolucao = document.getElementById('box-solucao');
+            if(toggleEtp && boxSolucao) {
+                // Ao iniciar, dispara
+                boxSolucao.style.display = toggleEtp.checked ? 'none' : 'block';
+                toggleEtp.addEventListener('change', function() {
+                    boxSolucao.style.display = this.checked ? 'none' : 'block';
+                });
+            }
+
+            // Subcontratação
+            var selSub = document.getElementById('select-subcontratacao');
+            var boxSub = document.getElementById('box-subcontratacao-pct');
+            if(selSub && boxSub) {
+                selSub.addEventListener('change', function() {
+                    boxSub.style.display = this.value === 'parcial' ? 'block' : 'none';
+                });
+            }
+
+            // Garantia
+            var selGar = document.getElementById('select-garantia');
+            var boxGar = document.getElementById('box-garantia-detalhes');
+            if(selGar && boxGar) {
+                selGar.addEventListener('change', function() {
+                    boxGar.style.display = this.value === 'sim' ? 'block' : 'none';
+                });
+            }
+
+            // Riscos
+            var toggleRisco = document.getElementById('toggle-risco');
+            var boxRiscos = document.getElementById('box-riscos');
+            if(toggleRisco && boxRiscos) {
+                toggleRisco.addEventListener('change', function() {
+                    boxRiscos.style.display = this.checked ? 'block' : 'none';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

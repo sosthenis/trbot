@@ -1,0 +1,178 @@
+/* ===================================================
+   TR BOT — Print Stylesheet
+   Layout A4 para impressão / PDF
+   =================================================== */
+
+@media print {
+  /* Hide all UI chrome */
+  .app-header,
+  .wizard-header,
+  .wizard-footer,
+  .preview-nav,
+  .export-panel,
+  #btn-print,
+  #btn-copy,
+  #btn-edit,
+  #btn-new,
+  .btn,
+  .draft-banner,
+  body::before {
+    display: none !important;
+  }
+
+  /* Reset body for print */
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+  }
+
+  .app-main {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Show only the document */
+  #screen-home,
+  #screen-wizard,
+  #screen-tipo {
+    display: none !important;
+  }
+
+  #screen-preview {
+    display: block !important;
+  }
+
+  .preview-layout {
+    display: block !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  /* TR Document print styles */
+  .tr-document {
+    background: #fff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    font-size: 12pt !important;
+    color: #000 !important;
+    box-shadow: none !important;
+  }
+
+  /* Page setup */
+  @page {
+    size: A4 portrait;
+    margin: 2cm 2.5cm 2cm 3cm;
+  }
+
+  /* TR Document internal styles */
+  .tr-print-header {
+    text-align: center;
+    margin-bottom: 24pt;
+  }
+
+  .tr-print-title {
+    font-size: 14pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4pt;
+    color: #000;
+  }
+
+  .tr-print-process {
+    font-size: 11pt;
+    color: #333;
+    margin-bottom: 2pt;
+  }
+
+  .tr-print-unit {
+    font-size: 11pt;
+    font-weight: bold;
+    color: #000;
+  }
+
+  .tr-section {
+    margin-bottom: 16pt;
+    page-break-inside: avoid;
+  }
+
+  .tr-section-title {
+    font-size: 12pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 8pt;
+    color: #000;
+    border-bottom: 1px solid #000;
+    padding-bottom: 2pt;
+  }
+
+  .tr-clause {
+    margin-bottom: 6pt;
+    text-align: justify;
+    color: #000;
+  }
+
+  .tr-clause strong {
+    font-weight: bold;
+  }
+
+  /* Tables */
+  .tr-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8pt 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+
+  .tr-table th {
+    background: #eee !important;
+    color: #000 !important;
+    border: 1px solid #999;
+    padding: 5pt 6pt;
+    font-weight: bold;
+    text-align: center;
+    font-size: 9pt;
+  }
+
+  .tr-table td {
+    border: 1px solid #bbb;
+    padding: 4pt 6pt;
+    font-size: 10pt;
+    color: #000;
+    vertical-align: top;
+  }
+
+  .tr-table tr:nth-child(even) td {
+    background: #f9f9f9 !important;
+  }
+
+  /* Signature area */
+  .tr-signature {
+    margin-top: 30pt;
+    display: flex;
+    justify-content: space-between;
+    gap: 40pt;
+    page-break-inside: avoid;
+  }
+
+  .tr-signature-block {
+    flex: 1;
+    text-align: center;
+    border-top: 1px solid #000;
+    padding-top: 6pt;
+    font-size: 10pt;
+    color: #000;
+  }
+
+  /* Page break hints */
+  .page-break-before { page-break-before: always; }
+  .page-break-after  { page-break-after: always; }
+  .no-break          { page-break-inside: avoid; }
+}
